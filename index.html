@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoHuerta - Filtro de Plantitas</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-green-50 flex flex-col items-center py-10">
+
+<h1 class="text-3xl font-bold text-green-700 mb-5"> EcoHuerta - Filtro de Plantas</h1>
+
+<select id="filtro" class="border p-2 rounded mb-6">
+  <option value="todas">Todo tipo de plantas</option>
+  <option value="verdura">Verduras</option>
+  <option value="frutal">Frutales</option>
+  <option value="aromatica">Aromáticas</option>
+</select>
+
+<div id="lista" class="grid gap-4"></div>
+
+<script>
+const plantas = [
+  { nombre: "Tomate", tipo: "verdura" },
+  { nombre: "Lechuga", tipo: "verdura" },
+  { nombre: "Fresa", tipo: "frutal" },
+  { nombre: "Menta", tipo: "aromatica" },
+  { nombre: "Limón", tipo: "frutal" },
+];
+
+const lista = document.getElementById("lista");
+const filtro = document.getElementById("filtro");
+
+function mostrarPlantas() {
+  const categoria = filtro.value;
+  lista.innerHTML = "";
+
+  plantas
+    .filter(p => categoria === "todas" || p.tipo === categoria)
+    .forEach(p => {
+      lista.innerHTML += `
+        <div class="bg-white shadow p-4 rounded text-green-700 font-semibold border-l-4 border-green-600">
+          ${p.nombre} (${p.tipo})
+        </div>
+      `;
+    });
+}
+
+filtro.addEventListener("change", mostrarPlantas);
+mostrarPlantas();
+</script>
+
+</body>
+</html>

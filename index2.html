@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoHuerta - Control de Riego</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex flex-col items-center justify-center h-screen bg-blue-50 text-slate-700">
+
+<h1 class="text-3xl font-bold text-blue-700 mb-6"> Control de Riego</h1>
+
+<p id="estado" class="text-xl font-semibold mb-4">Estado: Sequía </p>
+<p id="humedad" class="text-2xl font-bold text-red-600 mb-6">Humedad: 20%</p>
+
+<button id="btnRiego" class="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700">
+  Activar riego
+</button>
+
+<script>
+let regando = false;
+
+document.getElementById("btnRiego").addEventListener("click", () => {
+  regando = !regando;
+
+  document.getElementById("estado").textContent = regando
+    ? "Estado: Regando "
+    : "Estado: Sequía ";
+
+  document.getElementById("humedad").textContent = regando
+    ? "Humedad: 80%"
+    : "Humedad: 20%";
+
+  document.getElementById("humedad").className = regando
+    ? "text-2xl font-bold text-green-600 mb-6"
+    : "text-2xl font-bold text-red-600 mb-6";
+
+  document.getElementById("btnRiego").textContent = regando
+    ? "Detener riego"
+    : "Activar riego";
+});
+</script>
+
+</body>
+</html>
